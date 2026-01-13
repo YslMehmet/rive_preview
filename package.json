@@ -3,7 +3,7 @@
     "displayName": "Rive Animation Preview",
     "description": "Preview Rive animations directly in VS Code/Cursor. Right-click any .riv file to see your animation in action!",
     "version": "0.1.0",
-    "publisher": "local-dev",
+    "publisher": "yesill",
     "engines": {
         "vscode": "^1.74.0"
     },
