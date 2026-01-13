@@ -1,0 +1,74 @@
+{
+    "name": "rive-preview",
+    "displayName": "Rive Animation Preview",
+    "description": "Preview Rive animations directly in VS Code/Cursor. Right-click any .riv file to see your animation in action!",
+    "version": "0.1.0",
+    "publisher": "local-dev",
+    "engines": {
+        "vscode": "^1.74.0"
+    },
+    "categories": [
+        "Other",
+        "Visualization"
+    ],
+    "keywords": [
+        "rive",
+        "animation",
+        "preview",
+        "riv",
+        "interactive",
+        "canvas"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "YOUR_REPO_URL"
+    },
+    "icon": "icon.png",
+    "license": "MIT",
+    "activationEvents": [
+        "onCommand:rivePreview.openPreview"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "rivePreview.openPreview",
+                "title": "Open Rive Preview",
+                "icon": "$(play)"
+            }
+        ],
+        "menus": {
+            "explorer/context": [
+                {
+                    "command": "rivePreview.openPreview",
+                    "when": "resourceExtname == .riv",
+                    "group": "navigation"
+                }
+            ],
+            "editor/title": [
+                {
+                    "command": "rivePreview.openPreview",
+                    "when": "resourceExtname == .riv",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "fileAssociations": [
+            {
+                "pattern": "*.riv",
+                "mimeType": "application/octet-stream"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.74.0",
+        "@types/node": "16.x",
+        "typescript": "^4.9.4"
+    },
+    "dependencies": {}
+}
